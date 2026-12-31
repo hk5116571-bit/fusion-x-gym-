@@ -1,0 +1,6 @@
+{
+  "name": "Fusion X Gym — New Year 2027",
+  "description": "Create and share personalized Happy New Year 2027 wishes from Fusion X Gym with live fireworks, WhatsApp sharing, and downloadable status cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

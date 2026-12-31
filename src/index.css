@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian: #070605;
+  --color-charcoal: #12100d;
+  --color-gold: #f5b942;
+  --color-gold-light: #ffe299;
+  --color-ember: #ff6b00;
+  --color-whatsapp: #25d366;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #070605;
+    color: #f5f2ed;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.year-gradient {
+  background: linear-gradient(180deg, #fffdf7 10%, #f5b942 56%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title-gradient {
+  background: linear-gradient(180deg, #ffecb3 0%, #f5b942 58%, #ff7a18 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes subtleGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 14px rgba(255, 107, 0, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px rgba(245, 185, 66, 0.72));
+  }
+}
+
+@keyframes senderPulse {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-card-reveal {
+  animation: cardReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-year-glow {
+  animation: subtleGlow 2.8s ease-in-out infinite;
+}
+
+.animate-sender-update {
+  animation: senderPulse 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-reveal,
+  .animate-year-glow,
+  .animate-sender-update {
+    animation: none;
+  }
+}
